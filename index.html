@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Elektriğini paylaşan mahalle: aynı paneller, aynı piller, iki ayrı dünya. Bir yılı saat saat karşılaştırır.">
+<title>Güneşe Komşu</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<section class="stage">
+  <canvas id="city" role="img" aria-label="Mahallenin gün içindeki hali: ışıkları yanan evler, paneller, piller ve evler arası elektrik akışı"></canvas>
+  <div class="top"><h1>Güneşe Komşu</h1><p id="clock"></p></div>
+  <div class="hud">
+    <div class="seg" role="group" aria-label="Dünya"><button type="button" id="w-alone" aria-pressed="false">Herkes kendi başına</button><button type="button" id="w-share" aria-pressed="true">Komşusuyla</button></div>
+    <div class="play"><button type="button" id="play" aria-label="Durdur">❚❚</button><input id="time" type="range" min="0" max="119" step="0.02" value="0" aria-label="Zaman"></div>
+  </div>
+</section>
+<main>
+  <h2 id="verdict"></h2>
+  <div class="bars" id="bars"></div>
+  <p id="note"></p>
+  <h2>Mahalleyi sen kur</h2>
+  <div class="grid">
+    <label>Şehir<select id="city-s"></select></label>
+    <label>Mevsim<select id="season"><option value="10">Kış</option><option value="100">Bahar</option><option value="190" selected>Yaz</option><option value="285">Güz</option></select></label>
+    <label>Ev sayısı <output></output><input type="range" id="homes" min="4" max="49" value="25"></label>
+    <label>Paneli olan evler <output></output><input type="range" id="pv" min="0" max="100" step="5" value="45" data-u="%"></label>
+    <label>Panel gücü (kWp) <output></output><input type="range" id="kwp" min="1" max="10" value="5"></label>
+    <label>Pili olan evler <output></output><input type="range" id="bat" min="0" max="100" step="5" value="35" data-u="%"></label>
+    <label>Pil boyu (kWh) <output></output><input type="range" id="kwh" min="2" max="20" value="10"></label>
+    <label>Ev başı aylık tüketim (kWh) <output></output><input type="range" id="monthly" min="100" max="500" step="10" value="230"></label>
+    <label class="chk"><input type="checkbox" id="cut" checked> Sahnede 3 günlük elektrik kesintisi</label>
+  </div>
+  <h2>Bu bir benzetim</h2>
+  <p>Güneşin konumu gerçek enlemden hesaplanır. Bulutluluk, tüketim alışkanlığı ve kayıplar varsayımdır; yatırım kararı için ölçüm ve uzman gerekir. Evler arasında elektrik paylaşmak izin, sayaç ve koruma düzeni ister. Evler arasına kendin kablo çekme: çarpılma ve yangın tehlikesi vardır.</p>
+</main>
+<script src="src/engine.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
